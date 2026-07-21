@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Optimization Meta Tags -->
+    <title>Luxury Event Decor & Stage Setup | Floristea</title>
+    <meta name="description" content="Explore Floristea's exquisite handcrafted real flower stage decors, Nikkah, Mehndi, and Mayon event arrangements across Pakistan.">
+    <meta name="keywords" content="Floristea decor, floral decor Pakistan, Mayon event setup, Mehndi stage setup, wedding floral decor">
+    <meta name="author" content="Floristea Team">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts (Playfair Display & Plus Jakarta Sans) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Single Merged Theme Style Link -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Modal specific aesthetic tweaks to keep the theme premium */
+        .modal-content { 
+            border-radius: 24px; 
+            border: 1px solid var(--border-color); 
+            overflow: hidden; 
+        }
+        .modal-header { 
+            border-bottom: 1px solid var(--border-color); 
+            background: var(--bg-light); 
+        }
+        .details-badge { 
+            background-color: var(--accent-soft); 
+            color: var(--accent-pink); 
+            font-size: 0.85rem; 
+            font-weight: 600; 
+            padding: 6px 14px; 
+            border-radius: 50px; 
+            display: inline-block; 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation Bar -->
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">Floris<span>tea</span></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="ourStory.html">OurStory</a></li>
+                        <li class="nav-item"><a class="nav-link" href="bouquets.html">Bouquets</a></li>
+                        <li class="nav-item"><a class="nav-link" href="jewellery.html">Jewellery</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="eventDecor.html">Event Decor</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#faqs">FAQs</a></li>
+                        <li class="nav-item ms-lg-2"><a class="btn btn-aesthetic py-2 px-4" href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Products Grid Container -->
+    <main style="margin-top: 140px; padding-bottom: 80px;">
+        <div class="container">
+            <div class="section-title text-center mb-5 reveal active">
+                <h2>Bespoke Event Decor Services</h2>
+                <p class="text-muted">Transform your special festive celebrations with our luxury real flower setups and stage decorations.</p>
+            </div>
+
+            <!-- Dynamic Decor Grid Root Element -->
+            <div class="row g-4" id="decorGridContainer"></div>
+        </div>
+    </main>
+
+    <!-- DYNAMIC DESCRIPTION DETAILED MODAL POPUP -->
+    <div class="modal fade" id="decorDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title h4 mb-0" id="modalDecorName">Decor Details</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4">
+                        <!-- Left Side: Image display frame -->
+                        <div class="col-md-6">
+                            <div class="rounded-4 overflow-hidden border shadow-sm" style="height: 380px;">
+                                <img id="modalDecorImg" src="" alt="" class="w-100 h-100" style="object-fit: cover;">
+                            </div>
+                        </div>
+                        <!-- Right Side: Details text metrics -->
+                        <div class="col-md-6 d-flex flex-column justify-content-between">
+                            <div>
+                                <span class="details-badge mb-2">Floristea Signature Luxury</span>
+                                <p id="modalDecorPrice" class="price-tag fs-3 fw-bold mb-3">PKR 0</p>
+                                <h4 class="h6 text-uppercase fw-bold text-muted small tracking-wider mb-2" style="font-family:'Plus Jakarta Sans';">Description</h4>
+                                <p id="modalDecorLongDesc" class="text-muted small lh-relaxed mb-4">Detailed description text loaded here via Javascript.</p>
+                                
+                                <h4 class="h6 text-uppercase fw-bold text-muted small tracking-wider mb-2" style="font-family:'Plus Jakarta Sans';">Setup Specifications</h4>
+                                <ul class="list-unstyled small text-muted mb-4">
+                                    <li><i class="fas fa-check text-success me-2 mb-2"></i> 100% Fresh Imported & Local Floral Arrangements</li>
+                                    <li><i class="fas fa-check text-success me-2 mb-2"></i> Complete On-Site Setup & Lighting Team Included</li>
+                                    <li><i class="fas fa-check text-success me-2"></i> Custom Color Theme & Backdrop Tailoring Available</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <a href="contact.html" class="btn btn-aesthetic w-100 py-2">Book Decor via Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Area -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4>Floristea</h4>
+                    <p class="small">We combine luxury aesthetic themes with premium fresh florals to turn standard celebrations into eternal memories. Hand-crafted with passion in Pakistan.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home Base</a>
+                    <a href="ourStory.html">Our Philosophy</a>
+                    <a href="bouquets.html">Best Flower Collections</a>
+                    <a href="eventDecor.html">Traditional Pakistani Setups</a>
+                    <a href="jewellery.html">Jewellery</a>
+                    <a href="index.html#faqs">Queries & Help</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4>Contact Headquarters</h4>
+                    <p class="small"><i class="fas fa-map-marker-alt me-2"></i> Plot 45-C, Khayaban-e-Bukhari, DHA Phase 6, Karachi, Pakistan</p>
+                    <p class="small"><i class="fas fa-phone-alt me-2"></i> +92 300 1234567</p>
+                    <p class="small"><i class="fas fa-envelope me-2"></i> support@floristea.pk</p>
+                </div>
+            </div>
+            <div class="row footer-bottom text-center">
+                <div class="col-12">
+                    <p>&copy; 2026 Floristea Premium Events Luxury Decorators. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- CENTRALIZED DATA OBJECT ENGINE & DYNAMIC RENDERER -->
+    <script>
+        // Unique data array for event decor items with real-world pricing & descriptions
+        const decorData = {
+            1: {
+                name: "Royal Mayon Canopy Setup",
+                shortDesc: "Vibrant yellow marigold drapes and traditional swing decor.",
+                price: "PKR 85,000",
+                img: "https://i.pinimg.com/736x/f7/4e/b1/f74eb1c64624819860e827b364d66c47.jpg",
+                desc: "A stunning traditional Mayon setup featuring fresh marigold flower strings suspended from a rich wooden canopy, comfortable Jhoola (swing) floral wrap, and custom floor cushions for intimate home setups."
+            },
+            2: {
+                name: "Grand Mehndi Floral Arch Stage",
+                shortDesc: "Colorful fresh rose and carnation backdrop with warm lights.",
+                price: "PKR 150,000",
+                img: "https://i.pinimg.com/1200x/20/3b/54/203b5403c753b74e88cd9cbcf71d0df1.jpg",
+                desc: "Exquisite floral archway built with red, yellow, and orange fresh flowers integrated with LED fairy light trails, traditional wooden seating, and brass floor vases."
+            },
+            3: {
+                name: "Ethereal Nikkah Floral Wall",
+                shortDesc: "All-white Motia and baby's breath backdrop with sheer drapes.",
+                price: "PKR 120,000",
+                img: "https://i.pinimg.com/736x/a4/8e/2b/a48e2be412dd5355fb29bcc6ed67468a.jpg",
+                desc: "Pure white romantic atmosphere created using thick Motia curtains, fresh white roses, and imported baby's breath paired with elegant pastel silk backdrops."
+            },
+            4: {
+                name: "Barat Stage Setup",
+                shortDesc: "Luxury blush pink roses, hydrangeas, and crystal chandeliers.",
+                price: "PKR 220,000",
+                img: "https://i.pinimg.com/1200x/e3/d8/fb/e3d8fbc585add0ae821b550da54c3e03.jpg",
+                desc: "A majestic wedding reception stage featuring lush floral walls of pink garden roses, hydrangeas, ambient warm spotlights, and velvet bride-groom seating."
+            },
+            5: {
+                name: "Traditional Dholki Lounge Decor",
+                shortDesc: "Gota-patti backdrops, floral tassels, and bright gaddi seating.",
+                price: "PKR 65,000",
+                img: "https://i.pinimg.com/1200x/c3/de/e1/c3dee14825b7c64ba78fa34220cc848a.jpg",
+                desc: "Cozy home Dholki setup decorated with cascading marigold strings, ethnic Gota-patti motifs, floor mats with bolsters, and customized flower lamps."
+            },
+            6: {
+                name: "Bridal Shower Floral Ring Arch",
+                shortDesc: "Modern circular balloon and fresh rose floral photo booth.",
+                price: "PKR 45,000",
+                img: "https://i.pinimg.com/736x/49/0b/67/490b67fea391981902ea83a412a3b292.jpg",
+                desc: "Contemporary metallic circular arch covered with pastel roses, eucalyptus foliage, and custom acrylic neon sign for memorable photo sessions."
+            },
+            7: {
+                name: "Outdoor Garden Shendi Decor",
+                shortDesc: "Fairy light tree wraps with hanging flower balls and aisle decor.",
+                price: "PKR 180,000",
+                img: "https://i.pinimg.com/736x/e2/15/a3/e215a3084956ce5be9a8195e14a51521.jpg",
+                desc: "Enchanting night outdoor wedding decor with fairy-light wrapped trees, hanging jasmine chandeliers, candlelit pathways, and floral aisle runners."
+            },
+            8: {
+                name: "Luxury Floral Entrance Tunnel",
+                shortDesc: "Grand walkthrough passage decorated with fresh jasmine and roses.",
+                price: "PKR 195,000",
+                img: "https://i.pinimg.com/736x/16/c5/12/16c512ac9a0174309a9f30ad45f22ddd.jpg",
+                desc: "Welcome your guests with a grand 20ft entrance tunnel draped with dense fresh Jasmine garlands, vintage candle lanterns, and ambient warm light fixtures."
+            },
+            9: {
+                name: "Royal Valima Stage Theme",
+                shortDesc: "Monochromatic white and gold stage with exotic orchid pillars.",
+                price: "PKR 250,000",
+                img: "https://i.pinimg.com/736x/d9/99/7f/d9997f5038cd6f7b97f16b552b585be9.jpg",
+                desc: "Sophisticated modern stage setup with white orchids, calla lilies, mirror-finish stage flooring, and antique golden frame panels."
+            }
+        };
+
+        // Render Engine: Automatically iterates the data array to print cards on the DOM
+        document.addEventListener("DOMContentLoaded", () => {
+            const gridContainer = document.getElementById("decorGridContainer");
+            let outputHTML = "";
+
+            Object.keys(decorData).forEach(id => {
+                const item = decorData[id];
+                outputHTML += `
+                <div class="col-md-4 col-sm-6">
+                    <div class="custom-card product-card-action" onclick="openDecorDetails(${id})" style="cursor: pointer;">
+                        <div class="card-img-wrapper">
+                            <img src="${item.img}" alt="${item.name}">
+                        </div>
+                        <div class="card-body">
+                            <h3>${item.name}</h3>
+                            <p class="text-muted small">${item.shortDesc}</p>
+                            <span class="price-tag">${item.price}</span>
+                            <div class="mt-3">
+                                <button class="btn btn-outline-dark-custom btn-sm">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            });
+
+            gridContainer.innerHTML = outputHTML;
+        });
+
+        // Modal Action Engine
+        function openDecorDetails(id) {
+            const data = decorData[id];
+            if (data) {
+                document.getElementById("modalDecorName").innerText = data.name;
+                document.getElementById("modalDecorPrice").innerText = data.price;
+                document.getElementById("modalDecorImg").src = data.img;
+                document.getElementById("modalDecorImg").alt = data.name;
+                document.getElementById("modalDecorLongDesc").innerText = data.desc;
+                
+                var myModal = new bootstrap.Modal(document.getElementById('decorDetailModal'));
+                myModal.show();
+            }
+        }
+    </script>
+</body>
+</html>

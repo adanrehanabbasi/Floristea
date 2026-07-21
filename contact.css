@@ -1,0 +1,64 @@
+/* ==========================================================================
+   FLORISTEA DEDICATED CONTACT FORM VALIDATION STYLES
+   ========================================================================== */
+
+/* Label Typography */
+.form-label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+}
+
+/* Custom Input Modifications matching main variables[cite: 2] */
+.form-control {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    border-color: var(--border-color); /* Matches theme core colors[cite: 2] */
+    color: var(--primary-dark);
+    transition: var(--transition-smooth); /* Smooth transitions[cite: 2] */
+}
+
+.form-control:focus {
+    border-color: var(--accent-pink) !important; /* Highlights with theme rose tint[cite: 2] */
+    box-shadow: 0 0 0 4px rgba(224, 142, 121, 0.1) !important;
+}
+
+.input-group-text {
+    border-color: var(--border-color);
+    color: var(--text-muted); /* Main theme typography helper[cite: 2] */
+    padding-left: 16px;
+}
+
+/* Rigid Client Side Validation Error Framework[cite: 3] */
+.error-msg {
+    font-size: 0.82rem;
+    color: #DC2626; /* Warning red color[cite: 3] */
+    font-weight: 500;
+    margin-top: 6px;
+    padding-left: 2px;
+}
+
+.form-control.is-invalid {
+    border-color: #DC2626 !important;
+    background-image: none; /* Strips conflicts with custom icon layout */
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1) !important;
+}
+
+.form-control.is-valid {
+    border-color: #16A34A !important;
+    background-image: none;
+}
+
+/* Micro Animation Rules for Alerts */
+.animate-fade {
+    animation: simpleFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes simpleFadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

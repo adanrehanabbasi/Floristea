@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Optimization Meta Tags -->
+    <title>Luxury Bouquets Collection | Floristea</title>
+    <meta name="description" content="Explore Floristea's premium signature luxury flower bouquets and bridal flower jewelry collections. Handcrafted fresh floral masterpieces delivered across Pakistan.">
+    <meta name="keywords" content="Floristea bouquets, luxury flower delivery, fresh roses Karachi, bridal flower jewelry, premium floral design Pakistan">
+    <meta name="author" content="Floristea Team">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts (Playfair Display & Plus Jakarta Sans) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Single Merged Theme Style Link -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Modal specific aesthetic tweaks to keep the theme premium */
+        .modal-content { 
+            border-radius: 24px; 
+            border: 1px solid var(--border-color); 
+            overflow: hidden; 
+        }
+        .modal-header { 
+            border-bottom: 1px solid var(--border-color); 
+            background: var(--bg-light); 
+        }
+        .details-badge { 
+            background-color: var(--accent-soft); 
+            color: var(--accent-pink); 
+            font-size: 0.85rem; 
+            font-weight: 600; 
+            padding: 6px 14px; 
+            border-radius: 50px; 
+            display: inline-block; 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation Bar -->
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">Floris<span>tea</span></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="ourStory.html">OurStory</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="bouquets.html">Bouquets</a></li>
+                        <li class="nav-item"><a class="nav-link" href="jewellery.html">Jewellery</a></li>
+                        <li class="nav-item"><a class="nav-link" href="eventDecor.html">Event Decor</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#faqs">FAQs</a></li>
+                        <li class="nav-item ms-lg-2"><a class="btn btn-aesthetic py-2 px-4" href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Products Grid Container -->
+    <main style="margin-top: 140px; padding-bottom: 80px;">
+        <div class="container">
+            <div class="section-title text-center mb-5 reveal active">
+                <h2>Our Premium Floral Masterpieces</h2>
+                <p class="text-muted">Explore our curated signature luxury collections for every celebration.</p>
+            </div>
+
+            <!-- Dynamic Bouquets Grid Root Element (Cards will be generated here once by Javascript) -->
+            <div class="row g-4" id="bouquetsGridContainer"></div>
+        </div>
+    </main>
+
+    <!-- DYNAMIC DESCRIPTION DETAILED MODAL POPUP -->
+    <div class="modal fade" id="bouquetDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title h4 mb-0" id="modalBouquetName">Bouquet Details</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4">
+                        <!-- Left Side: Image display frame -->
+                        <div class="col-md-6">
+                            <div class="rounded-4 overflow-hidden border shadow-sm" style="height: 380px;">
+                                <img id="modalBouquetImg" src="" alt="" class="w-100 h-100" style="object-fit: cover;">
+                            </div>
+                        </div>
+                        <!-- Right Side: Details text metrics -->
+                        <div class="col-md-6 d-flex flex-column justify-content-between">
+                            <div>
+                                <span class="details-badge mb-2">Floristea Signature Premium</span>
+                                <p id="modalBouquetPrice" class="price-tag fs-3 fw-bold mb-3">PKR 0</p>
+                                <h4 class="h6 text-uppercase fw-bold text-muted small tracking-wider mb-2" style="font-family:'Plus Jakarta Sans';">Description</h4>
+                                <p id="modalBouquetLongDesc" class="text-muted small lh-relaxed mb-4">Detailed description text loaded here via Javascript.</p>
+                                
+                                <h4 class="h6 text-uppercase fw-bold text-muted small tracking-wider mb-2" style="font-family:'Plus Jakarta Sans';">Product Specifications</h4>
+                                <ul class="list-unstyled small text-muted mb-4">
+                                    <li><i class="fas fa-check text-success me-2 mb-2"></i> 100% Fresh Hand-Picked Stems</li>
+                                    <li><i class="fas fa-check text-success me-2 mb-2"></i> Premium Luxury Silk Ribbon Wrap</li>
+                                    <li><i class="fas fa-check text-success me-2"></i> Includes Complimentary Greeting Card</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <a href="contact.html" class="btn btn-aesthetic w-100 py-2">Book Order via Consultation</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Area -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4>Floristea</h4>
+                    <p class="small">We combine luxury aesthetic themes with premium fresh florals to turn standard celebrations into eternal memories. Hand-crafted with passion in Pakistan.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home Base</a>
+                    <a href="ourStory.html">Our Philosophy</a>
+                    <a href="bouquets.html">Best Flower Collections</a>
+                    <a href="eventDecor.html">Traditional Pakistani Setups</a>
+                    <a href="jewellery.html">Jewellery</a>
+                    <a href="index.html#faqs">Queries & Help</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4>Contact Headquarters</h4>
+                    <p class="small"><i class="fas fa-map-marker-alt me-2"></i> Plot 45-C, Khayaban-e-Bukhari, DHA Phase 6, Karachi, Pakistan</p>
+                    <p class="small"><i class="fas fa-phone-alt me-2"></i> +92 300 1234567</p>
+                    <p class="small"><i class="fas fa-envelope me-2"></i> support@floristea.pk</p>
+                </div>
+            </div>
+            <div class="row footer-bottom text-center">
+                <div class="col-12">
+                    <p>&copy; 2026 Floristea Premium Events Luxury Decorators. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- CENTRALIZED DATA OBJECT ENGINE & DYNAMIC RENDERER -->
+    <script>
+        // Comprehensive datasets containing details for all 21 items cleanly mapped to local paths
+        const bouquetsData = {
+            1: {
+                name: "Blush Romance Bouquet",
+                shortDesc: "Premium pastel pink and cream roses wrapped elegantly.",
+                price: "PKR 4,500",
+                img: "webpictures/flowers/1.jfif",
+                desc: "An elegant curation featuring premium pastel pink Dutch roses blended smoothly with local white spray roses. Hand-wrapped beautifully in layered luxury neutral tissues, making it perfect for anniversaries and elegant corporate milestones."
+            },
+            2: {
+                name: "Elegant White Lily Basket",
+                shortDesc: "Immaculate local and imported lilies layered perfectly.",
+                price: "PKR 6,000",
+                img: "webpictures/flowers/2.jfif",
+                desc: "A breathtaking arrangement of pristine, fresh white imported lilies mixed with delicate greens inside a handcrafted premium eco-friendly willow basket. Ideal for peaceful home setups, corporate welcomes, or religious gatherings."
+            },
+            3: {
+                name: "Crimson Passion Box",
+                shortDesc: "Signature circular box stuffed with fresh Dutch roses.",
+                price: "PKR 5,500",
+                img: "webpictures/flowers/3.jpg",
+                desc: "Our signature dense circular box arrangement, packed perfectly with premium velvety deep red roses. A bold statement of luxury and romance, designed for elegant surprise gifts."
+            },
+            4: {
+                name: "Royal Mayon Floral Set",
+                shortDesc: "Exquisite fresh flower necklaces and matching bangles.",
+                price: "PKR 7,500",
+                img: "webpictures/flowers/4.jpg",
+                desc: "Premium handcrafted real flower jewelry designed specifically for Mayon brides. Features delicate marigold and rose bud strings meticulously woven into elegant necklaces, matching matha-patti, and lightweight bracelets."
+            },
+            5: {
+                name: "Enchanted Orchids Dome",
+                shortDesc: "Premium purple orchids styled inside a clear luxury dome.",
+                price: "PKR 9,000",
+                img: "webpictures/flowers/5.jfif",
+                desc: "Exotic, premium royal purple orchids styled minimalistically inside a clean crystal dome framework. Built for lovers of rare tropical flora and highly recommended for modern home decor accent pieces."
+            },
+            6: {
+                name: "Pastel Whimsical Bunch",
+                shortDesc: "Hydrangeas paired beautifully with blush pink spray roses.",
+                price: "PKR 8,500",
+                img: "webpictures/flowers/6.jfif",
+                desc: "A dreamy combination of giant, fluffy pink hydrangeas layered alongside delicate cream roses and silvery eucalyptus leaves. Wrapped beautifully in signature translucent frosted paper textures."
+            },
+            7: {
+                name: "Sunny Marigold Harmony",
+                shortDesc: "Traditional marigolds paired elegantly with white jasmines.",
+                price: "PKR 3,800",
+                img: "webpictures/flowers/7.jpg",
+                desc: "A lively, traditional arrangement showcasing fresh golden marigolds tightly tied with strands of aromatic white jasmines. Perfect for daytime cultural celebrations and intimate family Nikkah home decors."
+            },
+            8: {
+                name: "Pristine Tulips Wrap",
+                shortDesc: "Imported royal white tulips wrapped in premium paper.",
+                price: "PKR 11,000",
+                img: "webpictures/flowers/8.jfif",
+                desc: "Luxury imported crisp white royal tulips directly sourced from global farms. Cleanly structured without heavy leaf clutter, wrapped in solid matte charcoal designer sheets for supreme luxury contrast styling."
+            },
+            9: {
+                name: "Golden Sunflowers Basket",
+                shortDesc: "Bright, fresh sunflowers curated with wild greens.",
+                price: "PKR 5,000",
+                img: "webpictures/flowers/9.jfif",
+                desc: "Bright, radiant sun-facing premium sunflowers curated inside a rustic woven basket setup. Designed to instantly lift moods and spark bright smiles, perfect for congratulations and birthday surprise packages."
+            },
+            10: {
+                name: "Midnight Carnations Box",
+                shortDesc: "Deep burgundy carnations styled beautifully inside a box.",
+                price: "PKR 6,800",
+                img: "webpictures/flowers/10.jfif",
+                desc: "Rare, deep burgundy-dyed velvet carnations layered beautifully inside our bespoke luxury black cylindrical box collection. An exceptional choice for elite formal gifts."
+            },
+            11: {
+                name: "Jasmine Bridal Jewelry Set",
+                shortDesc: "Handcrafted pure Motia floral earrings, rings, and teeka.",
+                price: "PKR 8,000",
+                img: "webpictures/flowers/11.jpg",
+                desc: "Adorn yourself with the traditional purity of fresh Motia blossoms. Handcrafted into exquisite, lightweight earrings, structured jhumkas, a dainty teeka, and matching finger rings tailored for Mehndi events."
+            },
+            12: {
+                name: "Scarlet Majesty Bunch",
+                shortDesc: "Long stem premium red roses grouped in velvet sheets.",
+                price: "PKR 5,200",
+                img: "webpictures/flowers/12.jfif",
+                desc: "Long-stemmed premium local roses bundled tightly inside rich velvet sheets, tied with a custom signature silk ribbon. The eternal symbol of deep romance, refined perfectly for luxury events."
+            },
+            13: {
+                name: "Pristine Ceramic Vase Set",
+                shortDesc: "Imported white calla lilies styled inside ceramic vases.",
+                price: "PKR 14,500",
+                img: "webpictures/flowers/13.jpg",
+                desc: "A high-end architectural table accent composed of imported white calla lilies beautifully styled inside minimalist organic ceramic vases. Highly favored for corporate desks and modern upscale drawing rooms."
+            },
+            14: {
+                name: "Blossom Fields Basket",
+                shortDesc: "Mix arrangement of wildflowers, daisies, and baby breaths.",
+                price: "PKR 4,800",
+                img: "webpictures/flowers/14.jfif",
+                desc: "A charming mix arrangement containing structural seasonal wildflowers, daisies, spray roses, and baby breaths. Recreates the feel of open spring fields inside a premium tabletop curation."
+            },
+            15: {
+                name: "Vintage Crimson Wrap",
+                shortDesc: "Classic deep red roses wrapped with dark vintage craft sheets.",
+                price: "PKR 4,200",
+                img: "webpictures/flowers/15.jpg",
+                desc: "A beautiful rustic bunch combining deep maroon roses wrapped together inside heavy brown vintage craft sheets. Simple, clean, raw, and highly aesthetic."
+            },
+            16: {
+                name: "Luxury Peach Blossom Box",
+                shortDesc: "Juliet garden roses combined with fresh eucalyptus leafs.",
+                price: "PKR 7,800",
+                img: "webpictures/flowers/16.jfif",
+                desc: "Exquisite Juliet peach garden roses paired seamlessly with dried pampas grass and fresh green eucalyptus leaves inside a premium cream-colored textured gift box arrangement."
+            },
+            17: {
+                name: "Mehndi Rose Jewelry Set",
+                shortDesc: "Red rose buds woven cleanly with elegant gota borders.",
+                price: "PKR 6,500",
+                img: "webpictures/flowers/17.jpg",
+                desc: "Dainty red rose buds woven alongside shiny gota border laces. Offers a spectacular, vibrant traditional look for bridesmaids attending festive Pakistani Mehndi or Dholki nights."
+            },
+            18: {
+                name: "Baby's Breath Premium Cloud",
+                shortDesc: "Huge ethereal bunch created with white cloud baby breaths.",
+                price: "PKR 5,800",
+                img: "webpictures/flowers/18.jfif",
+                desc: "A large, monochromatic cloud-like bunch made entirely out of premium fresh white baby's breaths. Extremely minimalist, lightweight, and perfect for modern aesthetic photoshoots."
+            },
+            19: {
+                name: "Opulent Lilac Majesty",
+                shortDesc: "Arrangement combining lavender spray roses and lisianthus.",
+                price: "PKR 9,500",
+                img: "webpictures/flowers/19.jpg",
+                desc: "A luxury pastel symphony featuring premium lavender roses, imported purple lisianthus, and deep violet accents. A perfect artistic gift choice for niche creative personalities."
+            },
+            20: {
+                name: "Signature Mayon Flower Jewelry",
+                shortDesc: "Bright yellow flower earrings paired with delicate rose rings.",
+                price: "PKR 5,900",
+                img: "webpictures/flowers/20.jpg",
+                desc: "A striking combination of bright yellow carnations and delicate red rose petals, handcrafted into modern bridal earrings and lightweight hair statement pins for festive functions."
+            },
+            21: {
+                name: "Premium Pearl Rose Crown",
+                shortDesc: "White roses cleanly integrated with elegant decorative pearl strings.",
+                price: "PKR 6,200",
+                img: "webpictures/flowers/21.jpg",
+                desc: "Bespoke traditional yet contemporary flower crown featuring immaculate miniature white roses tightly interlaced with glossy pearl strings for a royal bridal presence."
+            }
+        };
+
+        // Render Engine: Automatically iterates the data array to print cards on the DOM
+        document.addEventListener("DOMContentLoaded", () => {
+            const gridContainer = document.getElementById("bouquetsGridContainer");
+            let outputHTML = "";
+
+            Object.keys(bouquetsData).forEach(id => {
+                const item = bouquetsData[id];
+                outputHTML += `
+                <div class="col-md-4 col-sm-6">
+                    <div class="custom-card product-card-action" onclick="openBouquetDetails(${id})" style="cursor: pointer;">
+                        <div class="card-img-wrapper">
+                            <img src="${item.img}" alt="${item.name}">
+                        </div>
+                        <div class="card-body">
+                            <h3>${item.name}</h3>
+                            <p class="text-muted small">${item.shortDesc}</p>
+                            <span class="price-tag">${item.price}</span>
+                            <div class="mt-3">
+                                <button class="btn btn-outline-dark-custom btn-sm">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            });
+
+            gridContainer.innerHTML = outputHTML;
+        });
+
+        // Modal Action Engine
+        function openBouquetDetails(id) {
+            const data = bouquetsData[id];
+            if (data) {
+                document.getElementById("modalBouquetName").innerText = data.name;
+                document.getElementById("modalBouquetPrice").innerText = data.price;
+                document.getElementById("modalBouquetImg").src = data.img;
+                document.getElementById("modalBouquetImg").alt = data.name;
+                document.getElementById("modalBouquetLongDesc").innerText = data.desc;
+                
+                var myModal = new bootstrap.Modal(document.getElementById('bouquetDetailModal'));
+                myModal.show();
+            }
+        }
+    </script>
+</body>
+</html>

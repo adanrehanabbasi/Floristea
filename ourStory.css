@@ -1,0 +1,51 @@
+/* ==========================================================================
+   FLORISTEA DEDICATED OUR STORY COMPONENT STYLES
+   ========================================================================== */
+
+/* Hero Section Extension */
+.story-hero-banner {
+    height: 45vh;
+    min-height: 350px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    position: relative;
+    margin-top: 80px; /* Synchronized with navbar fixed height layout offset[cite: 2] */
+}
+
+.story-hero-banner .banner-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, rgba(24, 24, 27, 0.3) 0%, rgba(24, 24, 27, 0.7) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Force Heading color to pure white */
+.story-hero-banner h1 {
+    color: #ffffff !important;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.font-serif-italic {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Custom Image Wrapper Overrides to align with theme aesthetics */
+.philosophy-wrapper .philosophy-img-container {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border-color); /* Matches theme borders[cite: 2] */
+}
+
+/* Specific Card adjustments if needed for historical timeline grid */
+.philosophy-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
